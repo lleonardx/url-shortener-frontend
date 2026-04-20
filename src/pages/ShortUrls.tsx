@@ -376,6 +376,9 @@ export default function ShortUrls() {
         open={!!selectedQr}
         item={selectedQr}
         onClose={() => setSelectedQr(null)}
+        onSaved={() => {
+          queryClient.invalidateQueries({ queryKey: ['short-urls'] });
+  }}
       />
 
       <EditShortUrlDialog

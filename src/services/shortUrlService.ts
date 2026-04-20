@@ -49,3 +49,17 @@ export async function getShortUrlAnalytics(
   const { data } = await api.get(`/short-urls/${id}/analytics`);
   return data;
 }
+
+export interface UpdateQrStylePayload {
+  qrForegroundColor?: string;
+  qrBackgroundColor?: string;
+  qrLogoDataUrl?: string | null;
+}
+
+export async function updateQrStyle(
+  id: string,
+  payload: UpdateQrStylePayload
+): Promise<ShortUrl> {
+  const { data } = await api.patch(`/short-urls/${id}/qr-style`, payload);
+  return data;
+}
